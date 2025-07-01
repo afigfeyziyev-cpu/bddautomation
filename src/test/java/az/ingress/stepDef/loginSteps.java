@@ -1,21 +1,19 @@
 package az.ingress.stepDef;
 
+import az.ingress.DriverUtils.DriverUtils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
-
-import static az.ingress.DriverUtils.DriverUtils.getDriver;
-import static az.ingress.POM.loginPOM.password;
-import static az.ingress.POM.loginPOM.username;
+import static org.example.POM.loginPOM.password;
+import static org.example.POM.loginPOM.username;
 import static az.ingress.enums.ExpectedConditionsTypes.VISIBLE;
-
 
 public class loginSteps extends BaseMethods{
 
-
-    @Given("men facebook ana sehifresine gedirem")
+    @Given("the user is on the Facebook Home page")
     public void menFacebookAnaSehifresineGedirem() {
-        getDriver().get("https://www.facebook.com/");
+        DriverUtils.getDriver().get("https://www.facebook.com/");
+
 
     }
 

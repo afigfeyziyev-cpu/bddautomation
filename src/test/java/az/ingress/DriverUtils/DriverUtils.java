@@ -24,11 +24,12 @@ public class DriverUtils {
 
     @After
     public void quitDriver() {
+
+
         if (driver != null) {
             driver.quit();
         }
     }
-
     public static WebDriver getDriver() {
         return driver;
     }

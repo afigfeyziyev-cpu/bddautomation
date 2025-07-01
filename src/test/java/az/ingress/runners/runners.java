@@ -7,12 +7,15 @@ import org.junit.runner.RunWith;
 @RunWith(Cucumber.class)
 @CucumberOptions(
         features = "src/test/resources/features",
-        glue = "az.ingress",
+        glue = {"az.ingress.stepDef","az.ingress.DriverUtils"},
         plugin = {
                 "pretty",
-                "html:target/cucumber-report.html"
+                "json:target/cucumber-report/cucumber.json"
         },
-        monochrome = true
+        monochrome = true,
+        tags = "@smoke"
 )
 public class runners {
+
+
 }
