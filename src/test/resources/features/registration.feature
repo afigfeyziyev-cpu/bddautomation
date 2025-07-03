@@ -16,7 +16,7 @@ Feature: Registration
     Then the user should see an error message saying "<errormsj>"
     Examples:
       | case                   | firstname | lastname | date        | gender | email             | password  | errormsj                                                                            |
-      | firstnmae and lastname |           |          | Jun 30 1997 | Male   | elmxlyv@gmail.com | test@1234 | What’s your name?                                                                   |
+      | firstnmae and lastname |           |          | Jun 30 1997 | Male   | elmxlyv@gmail.com | test@1234 | What is your name?                                                                  |
       | lastname               | ELmdar    |          | Jun 30 1997 | Male   | elmxlyv@gmail.com | test@1234 | What’s your name?                                                                   |
       | firstname              |           | ALiyev   | Jun 30 1997 | Male   | elmxlyv@gmail.com | test@1234 | What’s your name?                                                                   |
       | invalid date           | ELmdar    | ALiyev   | Jun 30 2025 | Male   | elmxlyv@gmail.com | test@1234 | It looks like you entered the wrong info. Please be sure to use your real birthday. |

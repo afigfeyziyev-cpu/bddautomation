@@ -2,12 +2,19 @@ package az.ingress.runners;
 
 import io.cucumber.junit.Cucumber;
 import io.cucumber.junit.CucumberOptions;
+import net.masterthought.cucumber.Configuration;
+import net.masterthought.cucumber.ReportBuilder;
+import org.junit.AfterClass;
 import org.junit.runner.RunWith;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
         features = "src/test/resources/features",
-        glue = {"az.ingress.stepDef","az.ingress.DriverUtils"},
+        glue = {"az.ingress.stepDef", "az.ingress.DriverUtils"},
         plugin = {
                 "pretty",
                 "json:target/cucumber-report/cucumber.json"
@@ -16,6 +23,30 @@ import org.junit.runner.RunWith;
         tags = "@smoke"
 )
 public class runners {
+
+
+    @AfterClass
+    public static void afterClass() {
+
+        File reportFileDirectory = new File("target/html-reports");
+
+        List<String> jsonFiles = new ArrayList<>();
+        jsonFiles.add("target/cucumber-report/cucumber.json");
+
+        String projectName = "Facebook UI test ";
+        String buildNumber = "1.0";
+
+        Configuration configuration = new Configuration(reportFileDirectory, projectName);
+
+        configuration.setBuildNumber(buildNumber);
+        configuration.addClassifications("Platform", "WEB");
+        configuration.addClassifications("Browser", "Chrome");
+        configuration.addClassifications("Operating System", "MacOS");
+        configuration.addClassifications("QA Engineer", "Afiq Feyziyev");
+        ReportBuilder reportBuilder = new ReportBuilder(jsonFiles, configuration);
+        reportBuilder.generateReports();
+
+    }
 
 
 }
