@@ -1,7 +1,7 @@
 package az.ingress.stepDef;
 
-import az.ingress.DriverUtils.DriverUtils;
 import az.ingress.enums.ExpectedConditionsTypes;
+import az.ingress.DriverUtils.DriverUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -9,8 +9,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
-
-import static az.ingress.DriverUtils.DriverUtils.getDriver;
 
 public class BaseMethods  {
 
@@ -21,12 +19,12 @@ public class BaseMethods  {
     }
 
     public WebElement getWebElement(By locator){
-        return getDriver().findElement(locator);
+        return DriverUtils.getDriver().findElement(locator);
     }
 
 
     public void explicitlyWait(int seconds,By locator, ExpectedConditionsTypes conditions){
-        wait = new WebDriverWait(getDriver(), Duration.ofSeconds(seconds));
+        wait = new WebDriverWait(DriverUtils.getDriver(), Duration.ofSeconds(seconds));
         switch (conditions){
             case CLICKABLE:
                 wait.until(ExpectedConditions.elementToBeClickable(locator));
