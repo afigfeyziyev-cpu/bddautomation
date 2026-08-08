@@ -1,13 +1,15 @@
-package az.ingress.stepDef;
+package az.ITS.Preprod.stepDef;
 
 import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.Select;
 
-import static az.ingress.enums.ExpectedConditionsTypes.*;
+import static az.ITS.Preprod.DriverUtils.DriverUtils.getDriver;
+import static az.ITS.Preprod.enums.ExpectedConditionsTypes.*;
 import static org.example.POM.RegistrPOM.*;
 
 public class RegistartionStep extends BaseMethods {
@@ -88,4 +90,11 @@ public class RegistartionStep extends BaseMethods {
     public void secondsWait(int arg0) throws InterruptedException {
         wait(arg0);
     }
+
+    @Given("the user is on the Facebook Home page")
+    public void theUserIsOnTheFacebookHomePage() {
+        getDriver().get("https://www.facebook.com/");
+    }
+
+
 }

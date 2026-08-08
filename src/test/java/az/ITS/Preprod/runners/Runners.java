@@ -1,4 +1,4 @@
-package az.ingress.runners;
+package az.ITS.Preprod.runners;
 
 import io.cucumber.junit.Cucumber;
 import io.cucumber.junit.CucumberOptions;
@@ -14,15 +14,15 @@ import java.util.List;
 @RunWith(Cucumber.class)
 @CucumberOptions(
         features = "src/test/resources/features",
-        glue = {"az.ingress.stepDef", "az.ingress.DriverUtils"},
+        glue = {"az.ITS.Preprod.stepDef", "az.ITS.Preprod.DriverUtils"},
         plugin = {
                 "pretty",
                 "json:target/cucumber-report/cucumber.json"
         },
         monochrome = true,
-        tags = "@smoke"
+        tags = "@test9"
 )
-public class runners {
+public class Runners {
 
 
     @AfterClass
@@ -33,7 +33,7 @@ public class runners {
         List<String> jsonFiles = new ArrayList<>();
         jsonFiles.add("target/cucumber-report/cucumber.json");
 
-        String projectName = "Facebook UI test ";
+        String projectName = "Icbari Tibbi ";
         String buildNumber = "1.0";
 
         Configuration configuration = new Configuration(reportFileDirectory, projectName);
@@ -41,7 +41,7 @@ public class runners {
         configuration.setBuildNumber(buildNumber);
         configuration.addClassifications("Platform", "WEB");
         configuration.addClassifications("Browser", "Chrome");
-        configuration.addClassifications("Operating System", "MacOS");
+        configuration.addClassifications("Operating System", "Windows");
         configuration.addClassifications("QA Engineer", "Afiq Feyziyev");
         ReportBuilder reportBuilder = new ReportBuilder(jsonFiles, configuration);
         reportBuilder.generateReports();

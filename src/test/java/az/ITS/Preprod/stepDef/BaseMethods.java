@@ -1,7 +1,7 @@
-package az.ingress.stepDef;
+package az.ITS.Preprod.stepDef;
 
-import az.ingress.enums.ExpectedConditionsTypes;
-import az.ingress.DriverUtils.DriverUtils;
+import az.ITS.Preprod.enums.ExpectedConditionsTypes;
+import az.ITS.Preprod.DriverUtils.DriverUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;

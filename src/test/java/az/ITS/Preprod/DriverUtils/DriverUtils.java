@@ -1,4 +1,4 @@
-package az.ingress.DriverUtils;
+package az.ITS.Preprod.DriverUtils;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
@@ -29,14 +29,14 @@ public class DriverUtils {
     @After
     public void quitDriver(Scenario scenario) {
         if (scenario.isFailed()) {
-//            try {
+            try {
                 byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
                 scenario.attach(screenshot, "image/png", scenario.getName());
-//            } catch (WebDriverException wde) {
-//                System.err.println("WebDriverException while taking screenshot: " + wde.getMessage());
-//            } catch (ClassCastException cce) {
-//                cce.printStackTrace();
-//            }
+            } catch (WebDriverException wde) {
+                System.err.println("WebDriverException while taking screenshot: " + wde.getMessage());
+            } catch (ClassCastException cce) {
+                cce.printStackTrace();
+            }
         }
 
         if (driver != null) {

@@ -1,4 +1,4 @@
-package az.ingress.enums;
+package az.ITS.Preprod.enums;
 
 
 public enum ExpectedConditionsTypes {
